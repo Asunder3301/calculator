@@ -1,11 +1,14 @@
 let num1, num2, operator, currentInput = "";
 const screen = document.querySelector("#screen");
 
+
+//Basic arithmetic functions 
 function addition(a, b) { return a + b; }
 function subtraction(a, b) { return a - b; }
 function multipication(a, b) { return a * b; }
 function division(a, b) { return a / b; }
 
+//Calls arithmetic function based on selected operator
 function operate(operator, a, b) {
     if (operator === "+") { return addition(a, b); } 
     else if (operator === "-") { return subtraction(a, b); } 
@@ -23,8 +26,30 @@ function updateDisplay() {
             
             if (!operator) { num1 = parseFloat(currentInput); } 
             else { num2 = parseFloat(currentInput); }
-        })
-    })
+        });
+    });
+
+    const operatorBtn = document.querySelectorAll(".operator");
+    operatorBtn.forEach(button => {
+        button.addEventListener("click", () => {
+            if(button.textContent === "=") {
+                if (num1 !== undefined && num2 !== undefined) {
+                    let result = operate(operator, num1, num2);
+                    screen.textContent = result;
+
+                    //Reset for next calculation
+                    num1 = undefined;
+                    num2 = undefined;
+                    operator = undefined;
+                    currentInput = "";
+                }
+            } else {
+                    operator = button.textContent
+                    currentInput = "";
+                    screen.textContent = operator
+                }
+        });
+    });
 }
 
 updateDisplay();
