@@ -38,16 +38,31 @@ function updateDisplay() {
                     screen.textContent = result;
 
                     //Reset for next calculation
-                    num1 = undefined;
+                    num1 = result;
                     num2 = undefined;
                     operator = undefined;
                     currentInput = "";
                 }
             } else {
                     operator = button.textContent
-                    currentInput = "";
                     screen.textContent = operator
+                    currentInput = "";
                 }
+        });
+    });
+
+    const functionBtn = document.querySelectorAll(".function");
+    functionBtn.forEach(button => {
+        button.addEventListener("click", () => {
+            if(button.textContent === "AC") {
+                //Clears variables and screen
+                screen.textContent = "";
+                num1 = undefined;
+                num2 = undefined;
+                operator = undefined;
+                currentInput = "";
+
+            }
         });
     });
 }
