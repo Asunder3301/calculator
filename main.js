@@ -32,6 +32,17 @@ function updateDisplay() {
     const operatorBtn = document.querySelectorAll(".operator");
     operatorBtn.forEach(button => {
         button.addEventListener("click", () => {
+            //Stops user from divinding from zero
+            if (operator === "/" && num2 === 0) {
+                alert("Error: Can Not Divide By Zero");
+
+                // Reset num2 and input
+                num2 = undefined;
+                currentInput = "";
+                screen.textContent = "/";
+                return;
+            }
+
             if (button.textContent === "=") {
                 if (num1 !== undefined && num2 !== undefined) {
                     let result = operate(operator, num1, num2);
@@ -44,13 +55,14 @@ function updateDisplay() {
                     currentInput = "";
                 }
             } else if (operator !== undefined) {
-                let result = operate(operator, num1, num2);
-                
-                //Allows operations to be preformed on the result
-                num1 = result;
-                num2 = undefined;
+                //Allows for mutliple operations to be completed (e.g. 5 + 5 + 5...)
+                if (num2 !== undefined) {
+                    num1 = operate(operator, num1, num2);
+                }
+
                 operator = button.textContent;
                 screen.textContent = operator;
+                num2 = undefined;
                 currentInput = "";
             } else {
                     operator = button.textContent
