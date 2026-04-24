@@ -32,7 +32,7 @@ function updateDisplay() {
     const operatorBtn = document.querySelectorAll(".operator");
     operatorBtn.forEach(button => {
         button.addEventListener("click", () => {
-            if(button.textContent === "=") {
+            if (button.textContent === "=") {
                 if (num1 !== undefined && num2 !== undefined) {
                     let result = operate(operator, num1, num2);
                     screen.textContent = result;
@@ -43,6 +43,15 @@ function updateDisplay() {
                     operator = undefined;
                     currentInput = "";
                 }
+            } else if (operator !== undefined) {
+                let result = operate(operator, num1, num2);
+                
+                //Allows operations to be preformed on the result
+                num1 = result;
+                num2 = undefined;
+                operator = button.textContent;
+                screen.textContent = operator;
+                currentInput = "";
             } else {
                     operator = button.textContent
                     screen.textContent = operator
@@ -54,7 +63,7 @@ function updateDisplay() {
     const functionBtn = document.querySelectorAll(".function");
     functionBtn.forEach(button => {
         button.addEventListener("click", () => {
-            if(button.textContent === "AC") {
+            if (button.textContent === "AC") {
                 //Clears variables and screen
                 screen.textContent = "";
                 num1 = undefined;
