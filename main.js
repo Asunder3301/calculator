@@ -20,6 +20,9 @@ function updateDisplay() {
     const numBtn = document.querySelectorAll(".number");
     numBtn.forEach(button => {
         button.addEventListener("click", () => {
+            //Prevents multiple decimals
+            if(button.textContent === "." && currentInput.includes(".")) { return; }
+
             currentInput += button.textContent;
             screen.textContent = currentInput;
 
